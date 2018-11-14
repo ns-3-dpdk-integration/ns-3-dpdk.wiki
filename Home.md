@@ -1,1 +1,176 @@
 Welcome to the ns-3-dpdk wiki!
+
+# Installation
+
+## Install DPDK
+
+###  Is my NIC supported by DPDK?
+
+Check [Supported Devices](https://core.dpdk.org/supported/).
+
+### Not supported? Use Virtual Machine instead
+
+Install [Oracle VM VirtualBox](https://www.virtualbox.org/). Create a new VM and install Ubuntu on it. Open settings, create a network adapter with following configuration:
+
++ Attached to: Bridged Adapter
++ Name: The host network device you want to use
++ In Advanced
+    + Adapter Type: Intel PRO/1000 MT Server (82545EM)
+    + Promiscuous Mode: Allow All
+    + Select Cable Connected
+
+Then rest of the steps are same as follows.
+
+### Download the source
+
+Head over to [DPDK Downloads](https://core.dpdk.org/download/) page to get the latest stable source. (We have used version dpdk-stable-18.02.2)
+
+### Install the source
+
+Refer [Installation](https://doc.dpdk.org/guides/linux_gsg/build_dpdk.html) for detailed instructions.
+
+For a 64 bit linux machine with gcc, run:
+
+```
+make install T=x86_64-native-linuxapp-gcc DESTDIR=install
+```
+
+### Build DPDK as a shared library
+
+Goto the build directory. Build directory is the target(T) you used in previous make command.
+
+In build directory, edit `.config` file to change following line to compile DPDK as a shared library:
+
+```
+# Compile to share library
+CONFIG_RTE_BUILD_SHARED_LIB=y
+```
+
+Then inside target directory, compile dpdk again:
+
+```
+make
+```
+
+### Export DPDK Environment variables
+
+Export following environment variables:
+
++ RTE_SDK as the your DPDK source folder.
++ RTE_TARGET as the build target directory.
+
+For example:
+
+```
+export RTE_SDK=/home/hrishi/dpdk/dpdk-stable-18.02.2
+export RTE_TARGET=x86_64-native-linuxapp-gcc
+```
+
+It is advisable that you export these variables in `.bashrc` or similar for reusability.
+
+### Load DPDK Drivers to kernel
+
+Execute following:
+
+```
+sudo modprobe uio_pci_generic
+sudo modprobe uio
+sudo insmod $RTE_SDK/$RTE_TARGET/kmod/igb_uio.ko
+sudo modprobe vfio-pci
+```
+
+These should be done every time you reboot your system.
+
+### Configure hugepages
+
+Refer [System Requirements](https://doc.dpdk.org/guides/linux_gsg/sys_reqs.html) for detailed instructions.
+
+To allocate hugepages at runtime, edit `/etc/default/grub`, and following to `GRUB_CMDLINE_LINUX_DEFAULT`:
+
+```
+hugepages=256
+```
+
+We suggest minimum of number of `256` to run our applications. You will need to reboot your system in order to see these changes.
+
+To check allocation of hugepages, run:
+
+```
+cat /proc/meminfo | grep HugePages
+```
+
+You will see the number of hugepages allocated, they should be equal to the number you used above.
+
+Once the hugepage memory is reserved, to make the memory available for DPDK use, perform the following steps:
+
+```
+mkdir /mnt/huge
+mount -t hugetlbfs nodev /mnt/huge
+```
+
+The mount point can be made permanent across reboots, by adding the following line to the `/etc/fstab` file:
+
+```
+nodev /mnt/huge hugetlbfs defaults 0 0
+```
+
+## Install ns-3 with DPDK applications
+
+### Clone/Download the project
+
+Clone by:
+
+```
+git clone https://github.com/ns-3-dpdk-integration/ns-3-dpdk
+```
+
+Or [download the zip](https://github.com/ns-3-dpdk-integration/ns-3-dpdk/archive/master.zip) and extract.
+
+### Resolve dependencies and Configure ns-3
+
+In folder `ns-allinone-3.28.1`, run the command:
+
+```
+./build.py
+```
+
+This will resolve all the dependencies for compiling and building ns-3.
+
+In folder `ns-allinone-3.28.1/ns-3.28.1`, run:
+
+```
+./waf configure --enable-examples --enable-tests --enable-sudo
+```
+
+`--enable-sudo` is required for ns-3 network emulation
+
+### Build ns-3
+
+In folder `ns-allinone-3.28.1/ns-3.28.1`, execute:
+
+```
+./waf
+```
+
+### Run ping application using DPDK
+
+Edit `src/fd-net-device/examples/fd-dpdk-emu-ping.cc`, and change following variables:
+
++ `deviceName` : The device address of your ethernet. Use `lspci` to find this. For example: `0000:00:1f.6`
++ `macClient` : (Optional) The mac address of your ethernet device.
++ `remote` : The IP address of the remote you want to ping.
++ `localIp` : The local IP address of ethernet device.
++ `localMask` : The mask that your subnet uses. Use `netstat -rn` to find this.
++ `gateway` : The gateway of your subnet. Use `netstat -rn` to find this.
+
+Since DPDK requires root access, switch to root user using following:
+
+```
+sudo -E su
+```
+
+Run the DPDK ping application:
+
+```
+./waf --run src/fd-net-device/examples/fd-dpdk-emu-ping
+```
