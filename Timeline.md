@@ -61,16 +61,19 @@ Here you can find the weekly progress report of the project.
 + Fixed packets not being dequeued. 
 
 ## Week 11 (Oct 15 - Oct 21)
-+ Drafted the Mid-Progress Report.
++ Installed the project on a real system.
 
 ## Week 12 (Oct 22 - Oct 28)
-+ Installed the project on a real system.
 + Drafting the poster for COMSNETS 2019 Conference.
++ Fixed bug on packets not being written to the NIC.
 
 ## Week 13 (Oct 29 - Nov 05)
-+ Fixed bug on packets not being written to the NIC.
 + Fixed bug on multiple binding requirement.
 + Code cleanup - comments and printf statements.
 + Edited usage of compiler flags to the ns-3 module only.
 + Renamed DPDKNetDevice to DpdkNetDevice in the code.
 + Created Model Diagram for the project.
+
+## Week 14 (Nov 06 - Nov 12)
++ Contacted DPDK mailing list on performance issues. 
++ Implemented new Rx/Tx logic as suggested by the community.
