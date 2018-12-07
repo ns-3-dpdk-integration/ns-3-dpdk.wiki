@@ -67,13 +67,23 @@ Here you can find the weekly progress report of the project.
 + Drafting the poster for COMSNETS 2019 Conference.
 + Fixed bug on packets not being written to the NIC.
 
-## Week 13 (Oct 29 - Nov 05)
+## Week 13 (Oct 29 - Nov 04)
++ Fixed bug on packets not being written to the NIC.
 + Fixed bug on multiple binding requirement.
 + Code cleanup - comments and printf statements.
 + Edited usage of compiler flags to the ns-3 module only.
-+ Renamed DPDKNetDevice to DpdkNetDevice in the code.
++ Renamed DPDKNetDevice to DpdkNetDevice.
 + Created Model Diagram for the project.
 
-## Week 14 (Nov 06 - Nov 12)
-+ Contacted DPDK mailing list on performance issues. 
-+ Implemented new Rx/Tx logic as suggested by the community.
+## Week 14 (Nov 05 - Nov 11)
++ Discussion started with DPDK mailing list over optimizations
+
+## Week 15 (Nov 12 - Nov 18)
++ Implemented new Rx/Tx logic. Follow branch [newrxtx](https://github.com/harsh503/Integration-of-DPDK-in-ns-3/tree/newrxtx)
++ Implemented no memcopy logic.
+
+## Week 16 (Nov 19 - Nov 25)
++ Implemented suggestions by mailing list over buffer to packet map.
+
+## Week 17 (Nov 26 - Dec 2)
++ Updated Tx timeout for buffer.
