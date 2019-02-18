@@ -156,7 +156,7 @@ In folder `ns-allinone-3.28.1/ns-3.28.1`, execute:
 
 Edit `src/fd-net-device/examples/fd-dpdk-emu-ping.cc`, and change following variables:
 
-+ `deviceName` : The device address of your ethernet. Use `lspci` to find this. For example: `0000:00:1f.6`
++ `deviceName` : The device address of your ethernet. Use `lspci` to find this. For example: `0000:00:11.0`
 + `macClient` : (Optional) The mac address of your ethernet device.
 + `remote` : The IP address of the remote you want to ping.
 + `localIp` : The local IP address of ethernet device.
@@ -169,8 +169,35 @@ Since DPDK requires root access, switch to root user using following:
 sudo -E su
 ```
 
+_-E flag to use RTE_SDK and RTE_TARGET environment variables of user_
+
 Run the DPDK ping application:
 
 ```
 ./waf --run src/fd-net-device/examples/fd-dpdk-emu-ping
+```
+
+### Run the OnOff Application
+
+The following arguments are required for OnOff Application:
+
++ `deviceName` : In case of DPDK mode, the device address of your ethernet (Use `lspci` to find this), for example: `0000:00:11.0`. Otherwise, the interface id which linux uses, for example: `eno1`.
++ `client` : The IP address of client.
++ `server` : The IP address of server.
++ `mac-server` : (Optional) The mac address of server.
++ `data-rate` : The application rate of application.
++ `transportPort` : The transport protocol to use.
++ `dpdkMode` : `true` to use `DpdkNetDevice`.
+
+You can run the OnOff Application using following command as a root user:
+
+```
+./waf --run 'src/fd-net-device/examples/fd-dpdk-emu-onoff \
+    --deviceName=0000:00:11.0 \
+    --client=192.168.43.44 \
+    --server=192.168.43.142 \
+    --mac-server=20:39:56:6c:47:1b \
+    --data-rate=10Mb/s \
+    --transportPort=Udp \
+    --dpdkMode=true'
 ```
