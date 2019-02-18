@@ -139,7 +139,7 @@ This will resolve all the dependencies for compiling and building ns-3.
 In folder `ns-allinone-3.28.1/ns-3.28.1`, run:
 
 ```
-./waf configure --enable-examples --enable-tests --enable-sudo
+./waf configure --build-profile=optimized --enable-examples --enable-tests --enable-sudo
 ```
 
 `--enable-sudo` is required for ns-3 network emulation
