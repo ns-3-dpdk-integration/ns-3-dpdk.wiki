@@ -222,7 +222,27 @@ The OnOff Application creates following files which can be used for calculating 
 + `inflight.plotme` : TCP bytes in flight values at regular interval (1ms).
 + `ping.plotme` : Ping RTT at regular interval (1ms).
 + `cwnd.plotme` : TCP CWND at values at regular interval (1ms).
++ `drops.plotme` : Packet drops at Physical Layer.
 
-The OnOff Application can used to collect following statistics:
+Additionally, `iperf` can be used with `-i` flag to generate throughput statistics.
+
+#### VTune Hotspot profiling
+
+For installation check [Installation Guide](https://software.intel.com/en-us/vtune-amplifier-install-guide-linux)
+
+When OnOff Application is executed, it prints it's `pid` and waits for user input. This `pid` can be used to profile the program in VTune. To do so:
+
+1. Run VTune Amplifier.
+2. Select _Configure Analysis_.
+3. Select _Hotspots_ in analysis type.
+4. Insert `pid` provided by OnOff Application.
+5. Start analysis.
+6. Resume the OnOff Application.
+
+VTune provides various profiling statistics. The important ones are:
+
++ CPU Utilization (the measure of parallel efficiency of the program).
++ Simultaneously utilized CPU cores.
++ Hotspot analysis (total time spent in each function of the program).
 
 + Throughput: Us
