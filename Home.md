@@ -192,7 +192,7 @@ The following arguments are required for OnOff Application:
 You can run the OnOff Application using following command as a root user:
 
 ```
-./waf --run 'src/fd-net-device/examples/fd-dpdk-emu-onoff \
+./waf --run 'src/fd-netTCP or UDP-device/examples/fd-dpdk-emu-onoff \
     --deviceName=0000:00:11.0 \
     --client=192.168.43.44 \
     --server=192.168.43.142 \
@@ -201,3 +201,28 @@ You can run the OnOff Application using following command as a root user:
     --transportPort=Udp \
     --dpdkMode=true'
 ```
+
+On the remote device, `iperf` server can be started using following command:
+
+For TCP:
+```
+iperf -s -p 8000
+```
+
+For UDP:
+```
+iperf -s -p 8000 -u
+```
+
+### Statistics
+
+The OnOff Application creates following files which can be used for calculating various statistics:
+
++ `fd-client-0-0.pcap` : Throughput and RTT using TCP analysis.
++ `inflight.plotme` : TCP bytes in flight values at regular interval (1ms).
++ `ping.plotme` : Ping RTT at regular interval (1ms).
++ `cwnd.plotme` : TCP CWND at values at regular interval (1ms).
+
+The OnOff Application can used to collect following statistics:
+
++ Throughput: Us
