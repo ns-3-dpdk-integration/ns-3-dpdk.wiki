@@ -21,7 +21,7 @@ Here you can find the weekly progress report of the project.
 + Understood DPDK code architecture by this [video material](https://www.youtube.com/watch?v=loMeA9jhYvg&t=7s).
 
 ## Week 4 (Aug 27 - Sept 2)
-+ Created DpdkNetDevice module.
++ Created `DpdkNetDevice` module.
 + Compiled sample DPDK application in ns-3 : [Link to doc](https://docs.google.com/document/d/1jHfJyaZdSE7d2HS0fQvKqSg27u0v82IaT4sN8UuW6BI/edit?usp=sharing).
 + Provided parameters for initializing EAL.
 + Initialized EAL.
@@ -33,26 +33,26 @@ Here you can find the weekly progress report of the project.
 
 ## Week 6 (Sept 10 - Sept 16)
 + Created rings for transmission/retrieval of packets to/from the nic.
-+ Overridden IsLinkUp() function to check the status of the link.
-+ Added Write() function
++ Overridden `IsLinkUp()` function to check the status of the link.
++ Added `Write()` function
   + Converts the incoming packet from buffer to rte_mbuf data structure.
   + Enqueues the packet on the Tx rte_ring.
-+ Added Read() function 
++ Added `Read()` function 
   + Dequeues single packet from the Rx rte_ring.
   + Reads the data in mbuf and returns the length.
-+ Added HandleTx() function
++ Added `HandleTx()` function
   + Read a burst of packets from the Tx rte_ring.
   + Persistently write all of those burst of packets on the nic Tx ring.
-+ Added HandleRx() function
++ Added `HandleRx()` function
   + Read a burst of packets from the nic Rx ring.
   + Write that burst of packets to the Rx rte_ring.
 + Added LaunchCore() function which calls HandleTx() and HandleRx() functions.
 
 ## Week 7 (Sept 17 - Sept 23)
-+ Started implementation of DpdkNetDeviceReader
++ Started implementation of `DpdkNetDeviceReader`
 
 ## Week 8 (Sept 24 - Sept 30)
-+ Finished implementation of DpdkNetDeviceReader
++ Finished implementation of `DpdkNetDeviceReader`
 
 ## Week 9 (Oct 1 - Oct 7)
 + Fixed error on VM not sending packets.
@@ -64,15 +64,14 @@ Here you can find the weekly progress report of the project.
 + Installed the project on a real system.
 
 ## Week 12 (Oct 22 - Oct 28)
-+ Drafting the poster for COMSNETS 2019 Conference.
 + Fixed bug on packets not being written to the NIC.
 
 ## Week 13 (Oct 29 - Nov 04)
 + Fixed bug on packets not being written to the NIC.
 + Fixed bug on multiple binding requirement.
-+ Code cleanup - comments and printf statements.
++ Code cleanup - comments and `printf` statements.
 + Edited usage of compiler flags to the ns-3 module only.
-+ Renamed DPDKNetDevice to DpdkNetDevice.
++ Renamed `DPDKNetDevice` to `DpdkNetDevice.`
 + Created Model Diagram for the project.
 
 ## Week 14 (Nov 05 - Nov 11)
@@ -83,7 +82,41 @@ Here you can find the weekly progress report of the project.
 + Implemented no memcopy logic.
 
 ## Week 16 (Nov 19 - Nov 25)
-+ Implemented suggestions by mailing list over buffer to packet map.
++ Implemented suggestions by mailing list over buffer to packet map. `DpdkNetDevice` now uses buffer instead of `rte_ring`.
 
 ## Week 17 (Nov 26 - Dec 2)
 + Updated Tx timeout for buffer.
+
+## Week 18 (Dec 3 - Dec 9)
++ Learned usage of Intel VTune Analyzer.
+
+## Week 19 (Dec 10 - Dec 16)
++ Profiled DpdkNetDevice using Hotspots analysis of VTune..
+
+## Week 20 (Dec 17 - Dec 23)
++ Started optimizing `DpdkNetDevice` by suggestion from VTune analysis.
+
+## Week 21 (Dec 24 - Dec 30)
++ Optimized `IsLinkUp()` function.
+
+## Week 22 (Dec 31 - Jan 6)
++ Optimized and changed prototype of `Read()` method.
+
+## Week 23 (Jan 7 - Jan 13)
++ Made Tx timeout as command line arguments and tested `DpdkNetDevice` for different timeouts.
+
+## Week 24 (Jab 14 - Jan 20)
++ Modified the flush logic.
++ `HandleRx` replaces `DpdkNetDeviceReader` to read packets.
+
+## Week 25 (Jan 21 - Jan 27)
++ Modified `HandleRx()` function.
+
+## Week 26 (Jan 28 - Feb 3)
++ Fixed packet losses during simulations.
+
+## Week 27 (Feb 4 - Feb 10)
++ Compiled ns-3 in optimized mode.
+
+## Week 28 (Feb 11 - Feb 17)
++ Improved support for burst Tx of packets.
