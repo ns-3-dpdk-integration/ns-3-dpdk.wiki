@@ -228,7 +228,7 @@ Additionally, `iperf` can be used with `-i` flag to generate throughput statisti
 
 #### VTune Hotspot profiling
 
-For installation check [Installation Guide](https://software.intel.com/en-us/vtune-amplifier-install-guide-linux)
+For installation check [Installation Guide](https://software.intel.com/en-us/vtune-amplifier-install-guide-linux).
 
 When OnOff Application is executed, it prints it's `pid` and waits for user input. This `pid` can be used to profile the program in VTune. To do so:
 
@@ -244,5 +244,3 @@ VTune provides various profiling statistics. The important ones are:
 + CPU Utilization (the measure of parallel efficiency of the program).
 + Simultaneously utilized CPU cores.
 + Hotspot analysis (total time spent in each function of the program).
-
-+ Throughput: Us
