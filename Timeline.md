@@ -91,10 +91,10 @@ Here you can find the weekly progress report of the project.
 + Learned usage of Intel VTune Analyzer.
 
 ## Week 19 (Dec 10 - Dec 16)
-+ Profiled DpdkNetDevice using Hotspots analysis of VTune..
++ Profiled `DpdkNetDevice` using Hotspots analysis of VTune..
 
 ## Week 20 (Dec 17 - Dec 23)
-+ Started optimizing `DpdkNetDevice` by suggestion from VTune analysis.
++ Started optimizing `DpdkNetDevice` by suggestions from VTune analysis.
 
 ## Week 21 (Dec 24 - Dec 30)
 + Optimized `IsLinkUp()` function.
