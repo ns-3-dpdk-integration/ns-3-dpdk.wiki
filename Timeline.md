@@ -107,7 +107,7 @@ Here you can find the weekly progress report of the project.
 
 ## Week 24 (Jab 14 - Jan 20)
 + Modified the flush logic.
-+ `HandleRx` replaces `DpdkNetDeviceReader` to read packets.
++ `HandleRx()` replaces `DpdkNetDeviceReader` to read packets.
 
 ## Week 25 (Jan 21 - Jan 27)
 + Modified `HandleRx()` function.
