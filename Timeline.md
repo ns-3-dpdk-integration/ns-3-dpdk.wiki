@@ -120,3 +120,11 @@ Here you can find the weekly progress report of the project.
 
 ## Week 28 (Feb 11 - Feb 17)
 + Improved support for burst Tx of packets.
+
+## Week 29 (Feb 18 - Feb 24)
++ Added ping application in the OnOff example to calculate RTT for UDP flows.
++ Generating results from tests to compare DpdkNetDevice with FdNetDevice.
+
+## Week 30 (Feb 25 - Mar 3)
++ Code cleaning.
++ Multiple packet size testing for TCP flows.
