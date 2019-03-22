@@ -91,7 +91,17 @@ To allocate hugepages at runtime, edit `/etc/default/grub`, and following to `GR
 hugepages=256
 ```
 
-We suggest minimum of number of `256` to run our applications. You will need to reboot your system in order to see these changes.
+We suggest minimum of number of `256` to run our applications. Then update the grub configurations using:
+
+```
+sudo update-grub
+```
+OR
+```
+sudo update-grub2
+```
+
+You will need to reboot your system in order to see these changes.
 
 To check allocation of hugepages, run:
 
