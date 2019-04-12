@@ -256,6 +256,8 @@ VTune provides various profiling statistics. The important ones are:
 + Hotspot analysis (total time spent in each function of the program).
 
 
-# netmap in ns-3
+#### netmap in ns-3
 
-Similar to this project, netmap support in ns-3 was added by [https://github.com/pasquimp/ns-3-dev-git/tree/socis-next](https://github.com/pasquimp/ns-3-dev-git/tree/socis-next). The installation and usage can be found in their [wiki](https://github.com/pasquimp/ns-3-dev-git/wiki).
+Similar to this project, netmap support in ns-3 was added by [Pasquale Imputato](https://github.com/pasquimp) and [Stefano Avallone](https://github.com/stavallo) [](https://github.com/pasquimp/ns-3-dev-git/tree/socis-next). The installation and usage can be found in their [wiki](https://github.com/pasquimp/ns-3-dev-git/wiki).
+
+OnOff Application ([fd-emu-onoff.cc](https://github.com/pasquimp/ns-3-dev-git/blob/socis-next/src/fd-net-device/examples/fd-emu-onoff.cc)) in netmap can give above statistics. To configure the example to give these statistics, refer [fd-dpdk-emu-onoff.cc](https://github.com/ns-3-dpdk-integration/ns-3-dpdk/blob/master/ns-allinone-3.28.1/ns-3.28.1/src/fd-net-device/examples/fd-dpdk-emu-onoff.cc) for adding trace sources.
