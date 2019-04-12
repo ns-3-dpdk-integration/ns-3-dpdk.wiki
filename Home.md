@@ -254,3 +254,8 @@ VTune provides various profiling statistics. The important ones are:
 + CPU Utilization (the measure of parallel efficiency of the program).
 + Simultaneously utilized CPU cores.
 + Hotspot analysis (total time spent in each function of the program).
+
+
+# Netmap in ns-3
+
+Similar to this project, netmap support in ns-3 was added by [https://github.com/pasquimp/ns-3-dev-git/tree/socis-next](https://github.com/pasquimp/ns-3-dev-git/tree/socis-next). The installation and usage can be found in their [wiki](https://github.com/pasquimp/ns-3-dev-git/wiki)
