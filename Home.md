@@ -202,7 +202,7 @@ The following arguments are required for OnOff Application:
 You can run the OnOff Application using following command as a root user:
 
 ```
-./waf --run 'src/fd-netTCP or UDP-device/examples/fd-dpdk-emu-onoff \
+./waf --run 'src/fd-net-device/examples/fd-dpdk-emu-onoff \
     --deviceName=0000:00:11.0 \
     --client=192.168.43.44 \
     --server=192.168.43.142 \
