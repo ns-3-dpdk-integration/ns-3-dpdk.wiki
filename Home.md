@@ -85,7 +85,7 @@ These should be done every time you reboot your system.
 
 Refer [System Requirements](https://doc.dpdk.org/guides/linux_gsg/sys_reqs.html) for detailed instructions.
 
-To allocate hugepages at runtime, edit `/etc/default/grub`, and following to `GRUB_CMDLINE_LINUX_DEFAULT`:
+To allocate hugepages at runtime, edit `/etc/default/grub`, and add the following to value of variable `GRUB_CMDLINE_LINUX_DEFAULT`:
 
 ```
 hugepages=256
