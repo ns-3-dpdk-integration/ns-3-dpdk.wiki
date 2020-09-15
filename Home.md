@@ -236,6 +236,8 @@ The OnOff Application creates following files which can be used for calculating 
 
 Additionally, `iperf` can be used with `-i` flag to generate throughput statistics.
 
+To generate plots, refer [dpdk-plot-scripts](https://github.com/ns-3-dpdk-integration/ns-3-dpdk/blob/master/dpdk-plot-scripts).
+
 #### VTune Hotspot profiling
 
 For installation check [Installation Guide](https://software.intel.com/en-us/vtune-amplifier-install-guide-linux).
